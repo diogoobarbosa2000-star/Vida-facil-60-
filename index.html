@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VIDA FÁCIL 60+ — A tecnologia ao alcance de todos!</title>
+  <style>
+    :root{--p:#0D47A1;--s:#2E7D32;--bg:#F5F8FC;--card:#FFF;--txt:#111;--muted:#4A5568;--bdr:#CBD5E1;--fs:1;--bp:15px 18px}
+    body.verde{--p:#1B5E20;--s:#0D47A1}
+    body.creme{--bg:#FDF7EE;--card:#FFFDF9}
+    body.contraste{--p:#00008B;--s:#005A00;--bg:#FFF;--card:#FFF;--txt:#000;--muted:#000;--bdr:#000}
+    body.contraste *{border-color:#000!important}
+    body.bxl{--bp:20px 22px}
+    body.simples .adv{display:none!important}
+    *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,Arial,sans-serif}
+    html{font-size:calc(18px * var(--fs))}
+    body{background:var(--bg);color:var(--txt);padding-bottom:92px;line-height:1.45}
+    #splash{position:fixed;inset:0;z-index:99;background:linear-gradient(150deg,var(--p),var(--s));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity .4s}
+    #splash.hide{opacity:0;pointer-events:none}
+    .logo{font-size:3.5rem;background:#fff;color:var(--p);width:100px;height:100px;border-radius:28px;display:grid;place-items:center;margin-bottom:14px;animation:pulse 2s infinite}
+    @keyframes pulse{50%{transform:scale(1.06)}}
+    header{position:sticky;top:0;z-index:50;background:var(--p);color:#fff;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+    header button{background:rgba(255,255,255,.22);color:#fff;border:none;border-radius:12px;padding:10px 12px;font-weight:700;cursor:pointer;position:relative}
+    .badge-cnt{position:absolute;top:-5px;right:-5px;background:#C62828;color:#fff;font-size:.75rem;min-width:20px;height:20px;border-radius:50%;display:grid;place-items:center}
+    main{max-width:740px;margin:0 auto;padding:14px}
+    .screen{display:none}.screen.on{display:block}
+    .card{background:var(--card);border:2px solid var(--bdr);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 3px 10px rgba(0,0,0,.06)}
+    .banner{background:linear-gradient(135deg,var(--p),#1976D2);color:#fff;border-radius:18px;padding:18px;margin-bottom:14px}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    @media(min-width:560px){.grid{grid-template-columns:repeat(3,1fr)}}
+    .mcard{background:var(--card);border:2px solid var(--bdr);border-radius:18px;padding:16px 10px;text-align:center;cursor:pointer;position:relative;min-height:126px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-weight:800}
+    .mcard:active,.btn:active{transform:scale(.97)}
+    .star{position:absolute;top:7px;right:7px;background:var(--bg);border:1px solid var(--bdr);border-radius:50%;width:32px;height:32px;cursor:pointer;font-size:1rem}
+    .btn{width:100%;padding:var(--bp);border:none;border-radius:14px;font-size:1.02rem;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;margin-bottom:8px}
+    .bp{background:var(--p);color:#fff}.bs{background:var(--s);color:#fff}.bo{background:var(--card);color:var(--p);border:2px solid var(--p)}.bd{background:#C62828;color:#fff}
+    .bsm{width:auto;padding:9px 12px;font-size:.9rem;margin-bottom:0}
+    .row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:120px}
+    input,select,textarea{width:100%;padding:12px 14px;font-size:1rem;border:2px solid var(--bdr);border-radius:12px;background:var(--card);color:var(--txt);margin-bottom:10px}
+    label{display:block;font-weight:700;margin-bottom:4px;font-size:.95rem}
+    .tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;padding-bottom:4px}
+    .tab{padding:10px 14px;border-radius:12px;border:2px solid var(--bdr);background:var(--card);color:var(--txt);font-weight:800;cursor:pointer;white-space:nowrap}
+    .tab.on{background:var(--p);color:#fff;border-color:var(--p)}
+    .item{background:var(--card);border:2px solid var(--bdr);border-radius:14px;padding:13px;margin-bottom:10px}
+    .done{background:#E8F5E9;border-color:var(--s);opacity:.9}
+    .tag{display:inline-block;padding:3px 9px;border-radius:20px;font-size:.8rem;font-weight:800;background:#E3F2FD;color:var(--p)}
+    .alert{padding:12px;border-radius:12px;background:#E3F2FD;border-left:5px solid var(--p);font-weight:700;margin-bottom:12px}
+    .alert.err{background:#FFEBEE;border-left-color:#C62828;color:#C62828}
+    .bar-wrap{display:flex;align-items:flex-end;gap:8px;height:140px;padding:12px 8px 4px;background:var(--bg);border-radius:12px;overflow-x:auto}
+    .bar-col{flex:1;min-width:44px;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+    .bar{width:100%;max-width:34px;background:var(--p);border-radius:6px 6px 0 0;min-height:10px}
+    .mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+    .mbtn{aspect-ratio:1;background:var(--p);color:#fff;border:none;border-radius:14px;font-size:1.9rem;cursor:pointer}
+    .mbtn.open{background:var(--card);color:var(--txt);border:3px solid var(--s)}
+    .sos{background:#C62828;color:#fff;width:100%;padding:24px;border-radius:20px;border:4px solid #FFCDD2;font-size:1.5rem;font-weight:900;cursor:pointer;margin-bottom:14px}
+    .mic{width:104px;height:104px;border-radius:50%;background:var(--p);color:#fff;border:none;font-size:2.8rem;display:grid;place-items:center;margin:12px auto;cursor:pointer}
+    .mic.on{background:#C62828}
+    nav{position:fixed;bottom:0;left:0;right:0;z-index:60;background:var(--card);border-top:2px solid var(--bdr);display:flex;justify-content:space-around;padding:6px 4px}
+    nav button{flex:1;background:none;border:none;color:var(--muted);font-weight:700;font-size:.8rem;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px;border-radius:10px;cursor:pointer}
+    nav button.on{background:#E3F2FD;color:var(--p)}
+    #toast{position:fixed;top:68px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:40px;font-weight:700;z-index:200;display:none;max-width:90%;text-align:center}
+  </style>
+</head>
+<body>
+
+  <!-- 1. TELA DE ABERTURA -->
+  <div id="splash">
+    <div class="logo">💙</div>
+    <h1 style="font-size:2rem">VIDA FÁCIL 60+</h1>
+    <p style="background:rgba(255,255,255,.2);padding:6px 16px;border-radius:30px;font-weight:700;margin:10px 0 14px">A tecnologia ao alcance de todos!</p>
+    <p style="max-width:400px;margin-bottom:24px">Autonomia, segurança e organização para o seu dia a dia com letras grandes e botões simples.</p>
+    <button class="btn" style="max-width:300px;background:#fff;color:var(--p);font-size:1.3rem" onclick="startApp()">COMEÇAR</button>
+  </div>
+
+  <div id="toast"></div>
+
+  <!-- CABEÇALHO -->
+  <header>
+    <div class="row" style="align-items:center;flex:unset">
+      <button id="btn-back" style="display:none" onclick="go('home')">⬅ Início</button>
+      <strong id="hdr-title" style="font-size:1.15rem">VIDA FÁCIL 60+</strong>
+    </div>
+    <div class="row" style="gap:6px;flex:unset">
+      <button onclick="speak(document.getElementById('hdr-title').textContent)" title="Ouvir tela">🔊</button>
+      <button onclick="go('notificacoes')" title="Notificações">🔔<span id="notif-badge" class="badge-cnt" style="display:none">0</span></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. TELA INICIAL -->
+    <section id="s-home" class="screen on">
+      <div class="banner">
+        <h2 id="greet" style="margin:0 0 4px">Olá! Seja bem-vindo ao Vida Fácil 60+.</h2>
+        <p style="margin:0;opacity:.95">Toque em um cartão para acessar.</p>
+      </div>
+      <div class="card" style="background:#E8F5E9;border-color:var(--s);display:flex;justify-content:space-between;align-items:center;gap:10px">
+        <div><strong>👩‍🦳 Demonstração de Uso</strong><br><span style="font-size:.9rem">Veja Dona Maria usando o app passo a passo.</span></div>
+        <button class="btn bs bsm" onclick="go('demo')">Ver Guia</button>
+      </div>
+      <div id="home-grid" class="grid"></div>
+    </section>
+
+    <!-- 3. COMPRAS -->
+    <section id="s-compras" class="screen">
+      <div class="tabs">
+        <button class="tab on" onclick="tab('comp','cart',this)">🛒 Carrinho</button>
+        <button class="tab" onclick="tab('comp','add',this)">➕ Adicionar</button>
+        <button class="tab" onclick="tab('comp','lists',this)">📋 Listas</button>
+      </div>
+      <div class="card" style="background:#E3F2FD;border-color:var(--p)">
+        <div class="row" style="justify-content:space-between"><span>Orçamento:</span><strong id="c-bud">R$ 200,00</strong></div>
+        <div class="row" style="justify-content:space-between"><span>Total das compras:</span><strong id="c-tot" style="color:var(--p)">R$ 0,00</strong></div>
+        <div class="row" style="justify-content:space-between;border-top:2px dashed var(--p);padding-top:6px;margin-top:4px"><span>Restante:</span><strong id="c-rem" style="color:var(--s)">R$ 200,00</strong></div>
+        <div id="c-over" class="alert err" style="display:none;margin-top:8px;margin-bottom:0">⚠️ Orçamento ultrapassado!</div>
+        <div class="row" style="margin-top:10px">
+          <input type="number" id="c-bud-in" placeholder="Novo orçamento (R$)" step="0.01" style="margin:0">
+          <button class="btn bp bsm" onclick="setBudget()">Definir</button>
+        </div>
+      </div>
+
+      <div id="comp-t-cart" class="tpan">
+        <input type="text" id="c-search" placeholder="🔍 Pesquisar produto..." oninput="renderShopping()">
+        <div id="c-items"></div>
+        <div class="row">
+          <button class="btn bs" onclick="saveShopList()">💾 Salvar Lista</button>
+          <button class="btn bo" onclick="clearCart()">🗑️ Limpar</button>
+        </div>
+      </div>
+
+      <div id="comp-t-add" class="tpan" style="display:none">
+        <div class="card">
+          <button class="btn bo" onclick="startCam()">📷 Ler Código de Barras (Câmera)</button>
+          <div id="cam-box" style="display:none;margin-bottom:10px">
+            <video id="cam-vid" autoplay playsinline style="width:100%;max-height:220px;border-radius:12px;background:#000"></video>
+            <p id="cam-msg" style="font-size:.88rem;margin:6px 0"></p>
+            <button class="btn bd bsm" onclick="stopCam()">Fechar Câmera</button>
+          </div>
+          <label>Produto *</label><input type="text" id="c-name" placeholder="Ex: Arroz 5kg">
+          <label>Código de Barras</label><input type="text" id="c-code" placeholder="Opcional">
+          <div class="row">
+            <div><label>Preço (R$)</label><input type="number" id="c-price" step="0.01" placeholder="0,00"></div>
+            <div><label>Quantidade</label><input type="number" id="c-qty" value="1" min="1"></div>
+          </div>
+          <button class="btn bs" onclick="addShopItem()">➕ Adicionar ao Carrinho</button>
+        </div>
+      </div>
+
+      <div id="comp-t-lists" class="tpan" style="display:none">
+        <div class="card"><h3>Listas Salvas</h3><div id="c-saved"></div></div>
+      </div>
+    </section>
+
+    <!-- 4. MEDICAMENTOS -->
+    <section id="s-medicamentos" class="screen">
+      <div class="alert">ℹ️ Apenas organiza horários. Não altere prescrições sem orientação médica.</div>
+      <div class="tabs">
+        <button class="tab on" onclick="tab('med','list',this)">💊 Hoje</button>
+        <button class="tab" onclick="tab('med','form',this)">➕ Cadastrar</button>
+        <button class="tab" onclick="tab('med','hist',this)">📜 Histórico</button>
+      </div>
+      <div id="med-t-list" class="tpan">
+        <button class="btn bo" onclick="askNotif()">🔔 Ativar Notificações do Navegador</button>
+        <div id="m-list"></div>
+      </div>
+      <div id="med-t-form" class="tpan" style="display:none">
+        <div class="card">
+          <input type="hidden" id="m-eid">
+          <label>Nome do Medicamento *</label><input type="text" id="m-name" placeholder="Ex: Losartana 50mg">
+          <div class="row">
+            <div><label>Horário *</label><input type="time" id="m-time"></div>
+            <div><label>Frequência</label><select id="m-freq"><option>Todos os dias</option><option>De 8 em 8h</option><option>De 12 em 12h</option><option>Semanal</option></select></div>
+          </div>
+          <label>Data de Início</label><input type="date" id="m-start">
+          <label>Observações</label><input type="text" id="m-obs" placeholder="Ex: Após o café">
+          <button class="btn bs" onclick="saveMed()">💾 Salvar Medicamento</button>
+        </div>
+      </div>
+      <div id="med-t-hist" class="tpan" style="display:none">
+        <div class="card"><h3>Histórico de Doses</h3><div id="m-hist"></div></div>
+      </div>
+    </section>
+
+    <!-- 5. SAÚDE -->
+    <section id="s-saude" class="screen">
+      <div class="alert">ℹ️ Registro pessoal de saúde. Não substitui avaliação ou diagnóstico médico.</div>
+      <div class="tabs">
+        <button class="tab on" onclick="tab('sau','rec',this)">❤️ Medições</button>
+        <button class="tab" onclick="tab('sau','app',this)">🩺 Consultas/Exames</button>
+        <button class="tab" onclick="tab('sau','grp',this)">📊 Gráficos</button>
+      </div>
+      <div id="sau-t-rec" class="tpan">
+        <div class="card">
+          <label>Tipo</label>
+          <select id="s-type"><option>Pressão Arterial</option><option>Glicemia</option><option>Peso</option></select>
+          <label>Valor (Ex: 120/80, 98, 72) *</label><input type="text" id="s-val">
+          <label>Data</label><input type="date" id="s-date">
+          <label>Observações</label><input type="text" id="s-obs" placeholder="Ex: Em jejum">
+          <button class="btn bp" onclick="addHealth()">💾 Salvar Medição</button>
+        </div>
+        <div id="s-rec-list"></div>
+      </div>
+      <div id="sau-t-app" class="tpan" style="display:none">
+        <div class="card">
+          <label>Consulta ou Exame *</label><input type="text" id="a-title" placeholder="Ex: Cardiologista">
+          <div class="row">
+            <div><label>Data *</label><input type="date" id="a-date"></div>
+            <div><label>Hora</label><input type="time" id="a-time"></div>
+          </div>
+          <label>Local / Obs</label><input type="text" id="a-loc" placeholder="Ex: Clínica Central">
+          <button class="btn bs" onclick="addApp()">📅 Agendar</button>
+        </div>
+        <div id="s-app-list"></div>
+      </div>
+      <div id="sau-t-grp" class="tpan" style="display:none">
+        <div class="card"><h3>Glicemia (mg/dL)</h3><div id="g-glic" class="bar-wrap"></div></div>
+        <div class="card"><h3>Peso (kg)</h3><div id="g-peso" class="bar-wrap"></div></div>
+      </div>
+    </section>
+
+    <!-- 6. FAMÍLIA -->
+    <section id="s-familia" class="screen">
+      <div class="card">
+        <h3>Adicionar Familiar</h3>
+        <label>Nome *</label><input type="text" id="f-name" placeholder="Ex: Ana Paula">
+        <div class="row">
+          <div><label>Telefone (DDD+Número) *</label><input type="tel" id="f-tel" placeholder="11999998888"></div>
+          <div><label>Parentesco</label><select id="f-rel"><option>Filho(a)</option><option>Neto(a)</option><option>Cônjuge</option><option>Cuidador(a)</option><option>Amigo(a)</option></select></div>
+        </div>
+        <label>Foto Opcional</label><input type="file" id="f-photo" accept="image/*">
+        <div class="row" style="margin-bottom:10px">
+          <label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="f-fav" style="width:20px;height:20px;margin:0"> ⭐ Favorito</label>
+          <label style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="f-emg" style="width:20px;height:20px;margin:0"> 🚨 Emergência</label>
+        </div>
+        <button class="btn bp" onclick="addFam()">➕ Salvar Contato</button>
+      </div>
+      <div id="f-list"></div>
+    </section>
+
+    <!-- 7. MINHA CASA -->
+    <section id="s-casa" class="screen">
+      <div class="card">
+        <h3>Nova Tarefa / Conta / Data</h3>
+        <label>Descrição *</label><input type="text" id="h-title" placeholder="Ex: Pagar luz, regar plantas...">
+        <div class="row">
+          <div><label>Categoria</label><select id="h-cat"><option>Afazeres</option><option>Contas</option><option>Data Importante</option></select></div>
+          <div><label>Data</label><input type="date" id="h-date"></div>
+        </div>
+        <button class="btn bs" onclick="addHome()">➕ Adicionar</button>
+      </div>
+      <div id="h-list"></div>
+    </section>
+
+    <!-- 8. MEU DINHEIRO -->
+    <section id="s-dinheiro" class="screen">
+      <div class="card" style="background:linear-gradient(135deg,var(--s),#1B5E20);color:#fff">
+        <span>Saldo Atual</span>
+        <div id="d-bal" style="font-size:2rem;font-weight:900;margin:4px 0">R$ 0,00</div>
+        <div class="row" style="justify-content:space-between;font-size:.92rem"><span>Entradas: <b id="d-in">R$ 0,00</b></span><span>Saídas: <b id="d-out">R$ 0,00</b></span></div>
+      </div>
+      <div class="tabs">
+        <button class="tab on" onclick="tab('din','lan',this)">💰 Lançar</button>
+        <button class="tab" onclick="tab('din','bil',this)">📆 Contas a Pagar</button>
+        <button class="tab" onclick="tab('din','res',this)">📊 Resumo</button>
+      </div>
+      <div id="din-t-lan" class="tpan">
+        <div class="card">
+          <label>Tipo</label><select id="d-type"><option value="despesa">➖ Despesa</option><option value="entrada">➕ Entrada</option></select>
+          <label>Descrição *</label><input type="text" id="d-desc" placeholder="Ex: Aposentadoria, Farmácia...">
+          <div class="row">
+            <div><label>Valor (R$) *</label><input type="number" id="d-val" step="0.01"></div>
+            <div><label>Categoria</label><select id="d-cat"><option>Alimentação</option><option>Saúde</option><option>Contas</option><option>Transporte</option><option>Renda</option><option>Outros</option></select></div>
+          </div>
+          <button class="btn bp" onclick="addFin()">💾 Registrar</button>
+        </div>
+      </div>
+      <div id="din-t-bil" class="tpan" style="display:none">
+        <div class="card">
+          <label>Conta *</label><input type="text" id="b-name" placeholder="Ex: Água, Internet">
+          <div class="row">
+            <div><label>Valor (R$) *</label><input type="number" id="b-val" step="0.01"></div>
+            <div><label>Vencimento *</label><input type="date" id="b-due"></div>
+          </div>
+          <button class="btn bs" onclick="addBill()">📅 Agendar Conta</button>
+        </div>
+        <div id="d-bills"></div>
+      </div>
+      <div id="din-t-res" class="tpan" style="display:none">
+        <div class="card"><h3>Gastos por Categoria</h3><div id="g-fin" class="bar-wrap"></div></div>
+        <div id="d-hist"></div>
+      </div>
+    </section>
+
+    <!-- 9. TRANSPORTE -->
+    <section id="s-transporte" class="screen">
+      <div class="card">
+        <h3>📍 Minha Localização</h3>
+        <p id="geo-txt">Toque para obter sua localização com permissão do navegador.</p>
+        <button class="btn bp" onclick="locate()">📡 Ver Minha Localização</button>
+        <div id="geo-act" style="display:none" class="row">
+          <a id="geo-maps" href="#" target="_blank" class="btn bs">🗺️ Google Maps</a>
+          <button class="btn bo" onclick="shareLoc()">📤 WhatsApp</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>🧭 Rota e Destino</h3>
+        <input type="text" id="t-dest" placeholder="Digite endereço ou destino...">
+        <button class="btn bs" onclick="openRoute()">🗺️ Abrir Rota no Maps</button>
+        <div class="row" style="margin-top:6px">
+          <a href="https://m.uber.com" target="_blank" class="btn bo">🚗 Uber</a>
+          <a href="https://99app.com" target="_blank" class="btn bo">🚕 99</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. MEMÓRIA -->
+    <section id="s-memoria" class="screen">
+      <div class="tabs">
+        <button class="tab on" onclick="tab('mem','game',this)">🃏 Jogo da Memória</button>
+        <button class="tab" onclick="tab('mem','quiz',this)">❓ Quiz</button>
+        <button class="tab" onclick="tab('mem','notes',this)">📝 Notas e Datas</button>
+      </div>
+      <div id="mem-t-game" class="tpan">
+        <div class="card">
+          <div class="row" style="justify-content:space-between"><strong>Pares</strong><span class="tag">Jogadas: <b id="m-mov">0</b></span></div>
+          <div id="m-board" class="mem-grid"></div>
+          <button class="btn bp" onclick="initMem()">🔄 Novo Jogo</button>
+        </div>
+      </div>
+      <div id="mem-t-quiz" class="tpan" style="display:none">
+        <div class="card">
+          <div class="row" style="justify-content:space-between"><span class="tag" id="q-num">1/4</span><span class="tag">Pontos: <b id="q-pts">0</b></span></div>
+          <h3 id="q-ask" style="margin:12px 0"></h3>
+          <div id="q-opts"></div>
+          <p id="q-fb" style="font-weight:800;margin-top:8px"></p>
+          <button id="q-next" class="btn bp" style="display:none" onclick="nextQ()">Próxima ➡</button>
+        </div>
+      </div>
+      <div id="mem-t-notes" class="tpan" style="display:none">
+        <div class="card">
+          <label>Tipo</label><select id="n-type"><option>Anotação</option><option>Aniversário</option><option>Compromisso</option></select>
+          <label>Texto *</label><input type="text" id="n-txt" placeholder="Ex: Aniversário da neta">
+          <label>Data</label><input type="date" id="n-date">
+          <button class="btn bs" onclick="addNote()">💾 Salvar</button>
+        </div>
+        <div id="n-list"></div>
+      </div>
+    </section>
+
+    <!-- 11. SEGURANÇA -->
+    <section id="s-seguranca" class="screen">
+      <button class="sos" onclick="sosCall()">🆘 EMERGÊNCIA / SOS<br><span style="font-size:.95rem;font-weight:600">Ligar para contato de emergência</span></button>
+      <div class="card">
+        <h3>📞 Emergência (Confirmação antes de ligar)</h3>
+        <button class="btn bd" onclick="askCall('192','SAMU')">🚑 Ligar SAMU — 192</button>
+        <button class="btn bp" style="background:#EF6C00" onclick="askCall('193','Bombeiros')">🚒 Ligar Bombeiros — 193</button>
+        <button class="btn bp" onclick="askCall('190','Polícia')">🚓 Ligar Polícia — 190</button>
+        <button class="btn bs" onclick="shareLoc()">📍 Enviar Localização no WhatsApp</button>
+      </div>
+      <div class="card"><h3>👨‍👩‍👧‍👦 Contatos Cadastrados</h3><div id="sec-fam"></div></div>
+    </section>
+
+    <!-- 12. SERVIÇOS PRÓXIMOS -->
+    <section id="s-servicos" class="screen">
+      <div class="card">
+        <h3>🏢 Serviços Próximos (Google Maps)</h3>
+        <button class="btn bp" onclick="findSrv('Farmácia')">💊 Farmácias</button>
+        <button class="btn bd" onclick="findSrv('Hospital')">🏥 Hospitais</button>
+        <button class="btn bs" onclick="findSrv('Posto de Saúde UBS')">🩺 Postos de Saúde</button>
+        <button class="btn bp" onclick="findSrv('Supermercado')">🛒 Supermercados</button>
+        <button class="btn bo" onclick="findSrv('Banco')">🏦 Bancos</button>
+        <button class="btn bo" onclick="findSrv('CRAS Assistência Social')">🤝 Assistência Social</button>
+        <button class="btn bo" onclick="findSrv('Serviços Públicos Prefeitura')">🏛️ Serviços Públicos</button>
+      </div>
+    </section>
+
+    <!-- 13. ASSISTENTE DE VOZ -->
+    <section id="s-voz" class="screen">
+      <div class="card" style="text-align:center">
+        <h3>🎙️ Assistente de Voz</h3>
+        <p style="font-size:.92rem">Diga: "abrir compras", "abrir medicamentos", "abrir família", "mostrar compromissos", "abrir segurança" ou "voltar ao início".</p>
+        <button id="mic-btn" class="mic" onclick="toggleMic()">🎤</button>
+        <div id="mic-out" class="alert">Toque no microfone para falar.</div>
+        <button class="btn bo" onclick="speak('Comandos disponíveis: abrir compras, abrir medicamentos, abrir família, mostrar compromissos, abrir segurança e voltar ao início.')">🔊 Ouvir Orientações</button>
+      </div>
+    </section>
+
+    <!-- 14. CONFIGURAÇÕES -->
+    <section id="s-configuracoes" class="screen">
+      <div class="card">
+        <h3>🔠 Letras e Botões</h3>
+        <div class="row">
+          <button class="btn bo" onclick="setFont(-.1)">A- Diminuir</button>
+          <button class="btn bp" onclick="setFont(.1)">A+ Aumentar</button>
+        </div>
+        <label>Tema</label>
+        <select id="cfg-theme" onchange="applyCfg()">
+          <option value="">Azul Padrão</option>
+          <option value="verde">Verde</option>
+          <option value="creme">Creme Suave</option>
+        </select>
+        <label style="display:flex;justify-content:space-between;align-items:center"><input type="checkbox" id="cfg-con" onchange="applyCfg()" style="width:22px;height:22px">🌓 Alto Contraste</label>
+        <label style="display:flex;justify-content:space-between;align-items:center"><input type="checkbox" id="cfg-bxl" onchange="applyCfg()" style="width:22px;height:22px">🔲 Botões Extra Grandes</label>
+        <label style="display:flex;justify-content:space-between;align-items:center"><input type="checkbox" id="cfg-sim" onchange="applyCfg()" style="width:22px;height:22px">✨ Modo Simplificado</label>
+        <label style="display:flex;justify-content:space-between;align-items:center"><input type="checkbox" id="cfg-snd" onchange="applyCfg()" style="width:22px;height:22px">🔊 Sons e Voz</label>
+        <button class="btn bs" style="margin-top:8px" onclick="askNotif()">🔔 Configurar Notificações</button>
+      </div>
+    </section>
+
+    <!-- 15. FAVORITOS -->
+    <section id="s-favoritos" class="screen">
+      <div class="card"><h3>⭐ Favoritos</h3><p style="font-size:.92rem">Marque ☆ na tela inicial para adicionar aqui.</p></div>
+      <div id="fav-grid" class="grid"></div>
+    </section>
+
+    <!-- 16. NOTIFICAÇÕES -->
+    <section id="s-notificacoes" class="screen">
+      <div class="card row" style="justify-content:space-between;align-items:center">
+        <h3 style="margin:0">🔔 Notificações</h3>
+        <button class="btn bo bsm" onclick="readAllNotif()">Marcar lidas</button>
+      </div>
+      <div id="notif-list"></div>
+    </section>
+
+    <!-- 17. PERFIL -->
+    <section id="s-perfil" class="screen">
+      <div class="card">
+        <h3>👤 Meu Perfil</h3>
+        <label>Foto</label><input type="file" id="p-photo" accept="image/*" onchange="upPhoto(event)">
+        <img id="p-img" alt="Foto" style="display:none;width:76px;height:76px;border-radius:50%;object-fit:cover;margin-bottom:10px;border:2px solid var(--p)">
+        <label>Nome</label><input type="text" id="p-name" placeholder="Seu nome">
+        <div class="row">
+          <div><label>Idade</label><input type="number" id="p-age" placeholder="Ex: 68"></div>
+          <div><label>Telefone</label><input type="tel" id="p-tel" placeholder="DDD + número"></div>
+        </div>
+        <label>Informações pessoais / alergias (opcional)</label><textarea id="p-notes" rows="2"></textarea>
+        <button class="btn bs" onclick="saveProf()">💾 Salvar Perfil</button>
+      </div>
+    </section>
+
+    <!-- 18. DEMONSTRAÇÃO INTERATIVA (DONA MARIA) -->
+    <section id="s-demo" class="screen">
+      <div class="card" style="text-align:center">
+        <span class="tag">Passo <b id="dm-n">1</b> de 9</span>
+        <div id="dm-ico" style="font-size:3.5rem;margin:10px 0">👵📱</div>
+        <h3 id="dm-t"></h3>
+        <p id="dm-d"></p>
+        <div id="dm-box" class="alert" style="text-align:left"></div>
+        <div class="row">
+          <button class="btn bo" onclick="stepDemo(-1)">⬅ Anterior</button>
+          <button class="btn bp" onclick="stepDemo(1)">Próximo ➡</button>
+        </div>
+        <button class="btn bs" onclick="go('home')">Ir para o Aplicativo</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- BARRA INFERIOR -->
+  <nav>
+    <button class="on" data-n="home" onclick="go('home')">🏠<span>Início</span></button>
+    <button data-n="favoritos" onclick="go('favoritos')">⭐<span>Favoritos</span></button>
+    <button data-n="notificacoes" onclick="go('notificacoes')">🔔<span>Notificações</span></button>
+    <button data-n="perfil" onclick="go('perfil')">👤<span>Perfil</span></button>
+  </nav>
+
+  <script>
+    const KEY = 'vida_facil_60_compacto_v1';
+    const INIT = {
+      prof: { name:'', age:'', tel:'', notes:'', photo:'' },
+      cfg: { fs:1, theme:'', con:false, bxl:false, sim:false, snd:true },
+      favs: ['compras','medicamentos','familia','seguranca'],
+      shop: { budget:200, items:[{id:1,name:'Arroz 5kg',price:28.9,qty:1,done:false,code:''}], lists:[] },
+      meds: [{id:1,name:'Losartana 50mg',time:'08:00',freq:'Todos os dias',start:'2026-01-01',obs:'Após o café',taken:false}],
+      medHist: [],
+      health: [{id:1,type:'Pressão Arterial',val:'120/80',date:'2026-11-25',obs:''},{id:2,type:'Glicemia',val:'98',date:'2026-11-26',obs:'Jejum'},{id:3,type:'Peso',val:'72',date:'2026-11-26',obs:''}],
+      apps: [{id:1,title:'Clínico Geral',date:'2026-12-05',time:'09:00',loc:'UBS'}],
+      fam: [{id:1,name:'Ana Paula (Filha)',tel:'11999990001',rel:'Filho(a)',photo:'',fav:true,emg:true}],
+      home: [{id:1,title:'Regar plantas',cat:'Afazeres',date:'2026-11-27',done:false}],
+      fin: { entries:[{id:1,type:'entrada',desc:'Aposentadoria',val:2400,cat:'Renda',date:'2026-11-05'},{id:2,type:'despesa',desc:'Mercado',val:150,cat:'Alimentação',date:'2026-11-10'}], bills:[{id:1,name:'Conta de Luz',val:120,due:'2026-11-30',paid:false}] },
+      notes: [{id:1,type:'Aniversário',txt:'Aniversário da neta Júlia',date:'2026-12-12'}],
+      read: []
+    };
+
+    let db = JSON.parse(localStorage.getItem(KEY) || 'null') || structuredClone(INIT);
+    const save = () => { localStorage.setItem(KEY, JSON.stringify(db)); badge(); };
+    const brl = v => Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+    const dtBr = d => d ? d.split('-').reverse().join('/') : '';
+    const esc = s => String(s||'').replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+    const MODS = [
+      ['compras','Compras','🛒',1],['medicamentos','Medicamentos','💊',1],['saude','Saúde','❤️',1],
+      ['familia','Família','👨‍👩‍👧‍👦',1],['casa','Minha Casa','🏡',0],['dinheiro','Meu Dinheiro','💰',0],
+      ['transporte','Transporte','🚌',0],['memoria','Memória','🧠',0],['seguranca','Segurança','🆘',1],
+      ['servicos','Serviços','🏥',0],['voz','Assistente de Voz','🎙️',1],['configuracoes','Configurações','⚙️',1]
+    ];
+    const TITLES = {home:'VIDA FÁCIL 60+',compras:'🛒 Compras',medicamentos:'💊 Medicamentos',saude:'❤️ Saúde',familia:'👨‍👩‍👧‍👦 Família',casa:'🏡 Minha Casa',dinheiro:'💰 Meu Dinheiro',transporte:'🚌 Transporte',memoria:'🧠 Memória',seguranca:'🆘 Segurança',servicos:'🏥 Serviços',voz:'🎙️ Assistente de Voz',configuracoes:'⚙️ Configurações',favoritos:'⭐ Favoritos',notificacoes:'🔔 Notificações',perfil:'👤 Perfil',demo:'👩‍🦳 Demonstração'};
+
+    function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.style.display='block'; clearTimeout(t._to); t._to=setTimeout(()=>t.style.display='none',2800); }
+    function speak(m){ if(!db.cfg.snd || !('speechSynthesis' in window)) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(m); u.lang='pt-BR'; speechSynthesis.speak(u); }
+    function startApp(){ document.getElementById('splash').classList.add('hide'); speak('Olá! Seja bem-vindo ao Vida Fácil 60 mais.'); }
+
+    function go(id){
+      stopCam();
+      document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+      document.getElementById('s-'+id).classList.add('on');
+      document.getElementById('hdr-title').textContent = TITLES[id] || 'VIDA FÁCIL 60+';
+      document.getElementById('btn-back').style.display = id==='home' ? 'none' : 'inline-block';
+      document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on', b.dataset.n===id));
+      renderAll();
+      scrollTo(0,0);
+    }
+
+    function tab(p, t, el){
+      const sec = el.closest('section');
+      sec.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
+      el.classList.add('on');
+      sec.querySelectorAll('.tpan').forEach(x=>x.style.display='none');
+      document.getElementById(`${p}-t-${t}`).style.display='block';
+      renderAll();
+    }
+
+    function greet(){ document.getElementById('greet').textContent = db.prof.name ? `Olá, ${db.prof.name}! Seja bem-vindo ao Vida Fácil 60+.` : 'Olá! Seja bem-vindo ao Vida Fácil 60+.'; }
+
+    function gridHTML(list){
+      return list.map(([id,name,ico,sim])=>{
+        const f = db.favs.includes(id);
+        return `<div class="mcard ${sim?'':'adv'}" onclick="go('${id}')"><button class="star" onclick="event.stopPropagation();toggleFav('${id}')">${f?'⭐':'☆'}</button><span style="font-size:2.3rem">${ico}</span><span>${name}</span></div>`;
+      }).join('');
+    }
+    function toggleFav(id){ const i=db.favs.indexOf(id); i>=0?db.favs.splice(i,1):db.favs.push(id); save(); renderAll(); toast('Favoritos atualizados!'); }
+
+    // COMPRAS
+    function setBudget(){ const v=parseFloat(document.getElementById('c-bud-in').value); if(isNaN(v)||v<0) return toast('Valor inválido'); db.shop.budget=v; document.getElementById('c-bud-in').value=''; save(); renderShopping(); }
+    function addShopItem(){
+      const name=document.getElementById('c-name').value.trim(); if(!name) return toast('Informe o produto');
+      db.shop.items.push({id:Date.now(),name,code:document.getElementById('c-code').value.trim(),price:parseFloat(document.getElementById('c-price').value)||0,qty:parseInt(document.getElementById('c-qty').value)||1,done:false});
+      ['c-name','c-code','c-price'].forEach(x=>document.getElementById(x).value=''); document.getElementById('c-qty').value=1;
+      save(); renderShopping(); toast('Adicionado!');
+    }
+    function chgQty(id,d){ const it=db.shop.items.find(x=>x.id===id); if(it){ it.qty=Math.max(1,it.qty+d); save(); renderShopping(); } }
+    function togBuy(id){ const it=db.shop.items.find(x=>x.id===id); if(it){ it.done=!it.done; save(); renderShopping(); } }
+    function delShop(id){ db.shop.items=db.shop.items.filter(x=>x.id!==id); save(); renderShopping(); }
+    function clearCart(){ db.shop.items=[]; save(); renderShopping(); }
+    function saveShopList(){ if(!db.shop.items.length) return toast('Carrinho vazio'); db.shop.lists.unshift({id:Date.now(),date:new Date().toLocaleDateString('pt-BR'),items:structuredClone(db.shop.items)}); save(); renderShopping(); toast('Lista salva!'); }
+    function useList(id){ const l=db.shop.lists.find(x=>x.id===id); if(l){ db.shop.items=structuredClone(l.items); save(); renderShopping(); toast('Lista carregada!'); } }
+
+    let camStream=null, camTimer=null;
+    async function startCam(){
+      if(!navigator.mediaDevices?.getUserMedia) return toast('Câmera não suportada');
+      try{
+        document.getElementById('cam-box').style.display='block';
+        const vid=document.getElementById('cam-vid');
+        camStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+        vid.srcObject=camStream;
+        const msg=document.getElementById('cam-msg');
+        if('BarcodeDetector' in window){
+          msg.textContent='Aponte para o código de barras...';
+          const det=new BarcodeDetector({formats:['ean_13','ean_8','code_128']});
+          camTimer=setInterval(async()=>{ const codes=await det.detect(vid); if(codes[0]){ document.getElementById('c-code').value=codes[0].rawValue; if(!document.getElementById('c-name').value) document.getElementById('c-name').value='Item '+codes[0].rawValue; toast('Código lido!'); stopCam(); } },500);
+        } else msg.textContent='Câmera ativa. Digite o código manualmente se necessário.';
+      }catch(e){ stopCam(); toast('Permissão de câmera negada'); }
+    }
+    function stopCam(){ clearInterval(camTimer); camStream?.getTracks().forEach(t=>t.stop()); camStream=null; document.getElementById('cam-box').style.display='none'; }
+
+    function renderShopping(){
+      const q=(document.getElementById('c-search').value||'').toLowerCase();
+      const tot=db.shop.items.reduce((s,i)=>s+i.price*i.qty,0);
+      const rem=db.shop.budget-tot;
+      document.getElementById('c-bud').textContent=brl(db.shop.budget);
+      document.getElementById('c-tot').textContent=brl(tot);
+      const rEl=document.getElementById('c-rem'); rEl.textContent=brl(rem); rEl.style.color=rem<0?'#C62828':'var(--s)';
+      document.getElementById('c-over').style.display=rem<0?'block':'none';
+
+      document.getElementById('c-items').innerHTML = db.shop.items.filter(i=>i.name.toLowerCase().includes(q)).map(i=>`
+        <div class="item ${i.done?'done':''}">
+          <div class="row" style="justify-content:space-between;align-items:center">
+            <div><strong style="${i.done?'text-decoration:line-through':''}">${esc(i.name)}</strong><br><small>${brl(i.price)} un. • Sub: <b>${brl(i.price*i.qty)}</b> ${i.code?'• Cód:'+esc(i.code):''}</small></div>
+            <button class="btn ${i.done?'bs':'bo'} bsm" onclick="togBuy(${i.id})">${i.done?'✅':'⬜'}</button>
+          </div>
+          <div class="row" style="margin-top:8px;align-items:center">
+            <button class="btn bo bsm" onclick="chgQty(${i.id},-1)">-</button><b>${i.qty}</b><button class="btn bo bsm" onclick="chgQty(${i.id},1)">+</button>
+            <button class="btn bd bsm" onclick="delShop(${i.id})">🗑️</button>
+          </div>
+        </div>`).join('') || '<div class="card"><p>Nenhum item.</p></div>';
+
+      document.getElementById('c-saved').innerHTML = db.shop.lists.map(l=>`<div class="item row" style="justify-content:space-between;align-items:center"><span><b>${l.date}</b> (${l.items.length} itens)</span><button class="btn bp bsm" onclick="useList(${l.id})">Usar</button></div>`).join('') || '<p>Nenhuma lista salva.</p>';
+    }
+
+    // MEDICAMENTOS
+    function saveMed(){
+      const name=document.getElementById('m-name').value.trim(), time=document.getElementById('m-time').value;
+      if(!name||!time) return toast('Preencha nome e horário');
+      const eid=document.getElementById('m-eid').value;
+      const obj={id:eid?Number(eid):Date.now(),name,time,freq:document.getElementById('m-freq').value,start:document.getElementById('m-start').value,obs:document.getElementById('m-obs').value.trim(),taken:false};
+      if(eid) db.meds=db.meds.map(x=>x.id==eid?obj:x); else db.meds.push(obj);
+      ['m-eid','m-name','m-time','m-obs'].forEach(x=>document.getElementById(x).value='');
+      save(); renderMeds(); toast('Medicamento salvo!');
+    }
+    function editMed(id){ const m=db.meds.find(x=>x.id===id); if(!m) return; document.getElementById('m-eid').value=m.id; document.getElementById('m-name').value=m.name; document.getElementById('m-time').value=m.time; document.getElementById('m-freq').value=m.freq; document.getElementById('m-start').value=m.start||''; document.getElementById('m-obs').value=m.obs||''; tab('med','form',document.querySelectorAll('#s-medicamentos .tab')[1]); }
+    function delMed(id){ db.meds=db.meds.filter(x=>x.id!==id); save(); renderMeds(); }
+    function takeMed(id){ const m=db.meds.find(x=>x.id===id); if(!m) return; m.taken=!m.taken; if(m.taken) db.medHist.unshift({name:m.name,at:new Date().toLocaleString('pt-BR')}); save(); renderMeds(); toast('Registrado!'); }
+    function askNotif(){ if(!('Notification' in window)) return toast('Sem suporte a notificações'); Notification.requestPermission().then(p=>toast(p==='granted'?'Notificações ativadas!':'Permissão negada')); }
+
+    function renderMeds(){
+      document.getElementById('m-list').innerHTML = [...db.meds].sort((a,b)=>a.time.localeCompare(b.time)).map(m=>`
+        <div class="item ${m.taken?'done':''}">
+          <span class="tag">⏰ ${esc(m.time)}</span> <small>${esc(m.freq)}</small>
+          <h3 style="margin:4px 0">${esc(m.name)}</h3>
+          ${m.obs?`<p style="font-size:.9rem">${esc(m.obs)}</p>`:''}
+          <button class="btn ${m.taken?'bs':'bp'}" onclick="takeMed(${m.id})">${m.taken?'✅ Tomado':'💊 Marcar como Tomado'}</button>
+          <div class="row"><button class="btn bo bsm" onclick="editMed(${m.id})">✏️ Editar</button><button class="btn bd bsm" onclick="delMed(${m.id})">🗑️ Excluir</button></div>
+        </div>`).join('') || '<div class="card"><p>Nenhum medicamento.</p></div>';
+      document.getElementById('m-hist').innerHTML = db.medHist.map(h=>`<p style="border-bottom:1px solid var(--bdr);padding:6px 0"><b>${esc(h.name)}</b> — ${esc(h.at)}</p>`).join('') || '<p>Sem histórico.</p>';
+    }
+
+    // SAÚDE
+    function addHealth(){ const val=document.getElementById('s-val').value.trim(); if(!val) return toast('Informe o valor'); db.health.unshift({id:Date.now(),type:document.getElementById('s-type').value,val,date:document.getElementById('s-date').value||new Date().toISOString().slice(0,10),obs:document.getElementById('s-obs').value.trim()}); document.getElementById('s-val').value=''; document.getElementById('s-obs').value=''; save(); renderHealth(); toast('Salvo!'); }
+    function addApp(){ const title=document.getElementById('a-title').value.trim(), date=document.getElementById('a-date').value; if(!title||!date) return toast('Informe título e data'); db.apps.unshift({id:Date.now(),title,date,time:document.getElementById('a-time').value,loc:document.getElementById('a-loc').value.trim()}); document.getElementById('a-title').value=''; save(); renderHealth(); toast('Agendado!'); }
+    function bars(id, arr, c){
+      const el=document.getElementById(id); if(!arr.length){ el.innerHTML='<p style="margin:auto">Sem dados.</p>'; return; }
+      const vals=arr.map(x=>parseFloat(x.val)||0), max=Math.max(...vals,1);
+      el.innerHTML = arr.map((x,i)=>{ const p=Math.max(15,Math.round(vals[i]/max*100)); return `<div class="bar-col"><small><b>${vals[i]}</b></small><div class="bar" style="height:${p}%;background:${c||'var(--p)'}"></div><small>${dtBr(x.date).slice(0,5)}</small></div>`; }).join('');
+    }
+    function renderHealth(){
+      document.getElementById('s-rec-list').innerHTML = db.health.map(r=>`<div class="item"><span class="tag">${esc(r.type)}</span> <strong>${esc(r.val)}</strong><br><small>${dtBr(r.date)} ${esc(r.obs)}</small></div>`).join('');
+      document.getElementById('s-app-list').innerHTML = db.apps.map(a=>`<div class="item"><strong>🩺 ${esc(a.title)}</strong><br><small>📅 ${dtBr(a.date)} ${esc(a.time)} • ${esc(a.loc)}</small></div>`).join('') || '<p>Sem consultas.</p>';
+      bars('g-glic', db.health.filter(x=>x.type==='Glicemia').slice(0,6).reverse());
+      bars('g-peso', db.health.filter(x=>x.type==='Peso').slice(0,6).reverse(), 'var(--s)');
+    }
+
+    // FAMÍLIA
+    function addFam(){
+      const name=document.getElementById('f-name').value.trim(), tel=document.getElementById('f-tel').value.replace(/\D/g,'');
+      if(!name||!tel) return toast('Informe nome e telefone');
+      const done=(photo)=>{ db.fam.push({id:Date.now(),name,tel,rel:document.getElementById('f-rel').value,photo,fav:document.getElementById('f-fav').checked,emg:document.getElementById('f-emg').checked}); document.getElementById('f-name').value=''; document.getElementById('f-tel').value=''; document.getElementById('f-photo').value=''; save(); renderFam(); toast('Familiar salvo!'); };
+      const f=document.getElementById('f-photo').files[0];
+      if(f){ const r=new FileReader(); r.onload=e=>done(e.target.result); r.readAsDataURL(f); } else done('');
+    }
+    function askCall(tel, quem){ if(confirm(`Confirmar ligação para ${quem} (${tel})?`)) location.href='tel:'+tel; }
+    function sosCall(){ const e=db.fam.find(x=>x.emg)||db.fam[0]; if(!e) return toast('Cadastre um familiar primeiro'); askCall(e.tel, e.name+' (Emergência)'); }
+    function renderFam(){
+      const html = db.fam.map(f=>{
+        const wa=f.tel.startsWith('55')?f.tel:'55'+f.tel;
+        return `<div class="item"><div class="row" style="align-items:center">${f.photo?`<img src="${f.photo}" style="width:54px;height:54px;border-radius:50%;object-fit:cover;flex:unset">`:''}<div><strong>${esc(f.name)}</strong> <span class="tag">${esc(f.rel)}</span> ${f.fav?'⭐':''} ${f.emg?'🚨':''}<br><small>📞 ${esc(f.tel)}</small></div></div><div class="row" style="margin-top:8px"><button class="btn bp bsm" onclick="askCall('${f.tel}','${esc(f.name)}')">📞 Ligar</button><a class="btn bs bsm" href="https://wa.me/${wa}" target="_blank">💬 WhatsApp</a></div></div>`;
+      }).join('') || '<p>Nenhum contato.</p>';
+      document.getElementById('f-list').innerHTML = html;
+      document.getElementById('sec-fam').innerHTML = db.fam.map(f=>`<button class="btn bo" onclick="askCall('${f.tel}','${esc(f.name)}')">📞 ${esc(f.name)}</button>`).join('') || '<p>Sem contatos.</p>';
+    }
+
+    // MINHA CASA
+    function addHome(){ const title=document.getElementById('h-title').value.trim(); if(!title) return toast('Digite a tarefa'); db.home.unshift({id:Date.now(),title,cat:document.getElementById('h-cat').value,date:document.getElementById('h-date').value,done:false}); document.getElementById('h-title').value=''; save(); renderHome(); }
+    function togHome(id){ const t=db.home.find(x=>x.id===id); if(t){ t.done=!t.done; save(); renderHome(); } }
+    function renderHome(){ document.getElementById('h-list').innerHTML = db.home.map(t=>`<div class="item ${t.done?'done':''}"><div class="row" style="justify-content:space-between;align-items:center"><div><span class="tag">${esc(t.cat)}</span><div style="${t.done?'text-decoration:line-through':''}"><b>${esc(t.title)}</b></div><small>${dtBr(t.date)}</small></div><button class="btn ${t.done?'bs':'bo'} bsm" onclick="togHome(${t.id})">${t.done?'✅':'⬜'}</button></div></div>`).join(''); }
+
+    // DINHEIRO
+    function addFin(){ const desc=document.getElementById('d-desc').value.trim(), val=parseFloat(document.getElementById('d-val').value); if(!desc||isNaN(val)) return toast('Preencha descrição e valor'); db.fin.entries.unshift({id:Date.now(),type:document.getElementById('d-type').value,desc,val,cat:document.getElementById('d-cat').value,date:new Date().toISOString().slice(0,10)}); document.getElementById('d-desc').value=''; document.getElementById('d-val').value=''; save(); renderFin(); toast('Registrado!'); }
+    function addBill(){ const name=document.getElementById('b-name').value.trim(), val=parseFloat(document.getElementById('b-val').value), due=document.getElementById('b-due').value; if(!name||isNaN(val)||!due) return toast('Preencha conta, valor e vencimento'); db.fin.bills.unshift({id:Date.now(),name,val,due,paid:false}); document.getElementById('b-name').value=''; document.getElementById('b-val').value=''; save(); renderFin(); toast('Conta agendada!'); }
+    function payBill(id){ const b=db.fin.bills.find(x=>x.id===id); if(b&&!b.paid){ b.paid=true; db.fin.entries.unshift({id:Date.now(),type:'despesa',desc:'Pgto '+b.name,val:b.val,cat:'Contas',date:new Date().toISOString().slice(0,10)}); save(); renderFin(); toast('Paga!'); } }
+    function renderFin(){
+      const tin=db.fin.entries.filter(e=>e.type==='entrada').reduce((s,e)=>s+e.val,0);
+      const tout=db.fin.entries.filter(e=>e.type==='despesa').reduce((s,e)=>s+e.val,0);
+      document.getElementById('d-in').textContent=brl(tin); document.getElementById('d-out').textContent=brl(tout); document.getElementById('d-bal').textContent=brl(tin-tout);
+      document.getElementById('d-bills').innerHTML = db.fin.bills.map(b=>`<div class="item ${b.paid?'done':''}"><div class="row" style="justify-content:space-between;align-items:center"><div><b>${esc(b.name)}</b> — ${brl(b.val)}<br><small>Vence: ${dtBr(b.due)}</small></div><button class="btn ${b.paid?'bs':'bp'} bsm" onclick="payBill(${b.id})">${b.paid?'✅ Paga':'Pagar'}</button></div></div>`).join('');
+      document.getElementById('d-hist').innerHTML = db.fin.entries.map(e=>`<div class="item row" style="justify-content:space-between"><div><span class="tag">${esc(e.cat)}</span> <b>${esc(e.desc)}</b><br><small>${dtBr(e.date)}</small></div><b style="color:${e.type==='entrada'?'var(--s)':'#C62828'}">${e.type==='entrada'?'+':'-'}${brl(e.val)}</b></div>`).join('');
+      const cats={}; db.fin.entries.filter(e=>e.type==='despesa').forEach(e=>cats[e.cat]=(cats[e.cat]||0)+e.val);
+      bars('g-fin', Object.entries(cats).map(([k,v])=>({val:v,date:k})));
+    }
+
+    // TRANSPORTE E SERVIÇOS
+    let coords=null;
+    function locate(){
+      if(!navigator.geolocation) return toast('Geolocalização não suportada');
+      document.getElementById('geo-txt').textContent='Buscando localização...';
+      navigator.geolocation.getCurrentPosition(p=>{
+        coords={lat:p.coords.latitude.toFixed(5),lon:p.coords.longitude.toFixed(5)};
+        document.getElementById('geo-txt').textContent=`Lat: ${coords.lat} | Lon: ${coords.lon}`;
+        document.getElementById('geo-maps').href=`https://www.google.com/maps?q=${coords.lat},${coords.lon}`;
+        document.getElementById('geo-act').style.display='flex';
+      },()=>document.getElementById('geo-txt').textContent='Permissão negada ou GPS desligado.');
+    }
+    function openRoute(){ const d=document.getElementById('t-dest').value.trim(); if(!d) return toast('Digite o destino'); window.open('https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(d),'_blank'); }
+    function findSrv(s){ window.open('https://www.google.com/maps/search/'+encodeURIComponent(s+' perto de mim'),'_blank'); }
+    function shareLoc(){
+      const e=db.fam.find(x=>x.emg)||db.fam[0]; const wa=e?(e.tel.startsWith('55')?e.tel:'55'+e.tel):'';
+      const send=link=>window.open(`https://wa.me/${wa}?text=${encodeURIComponent('Minha localização: '+link)}`,'_blank');
+      if(coords) return send(`https://www.google.com/maps?q=${coords.lat},${coords.lon}`);
+      navigator.geolocation?.getCurrentPosition(p=>send(`https://www.google.com/maps?q=${p.coords.latitude},${p.coords.longitude}`),()=>toast('Ative a localização'));
+    }
+
+    // MEMÓRIA
+    let deck=[], openIdx=[], movs=0;
+    function initMem(){
+      movs=0; openIdx=[]; document.getElementById('m-mov').textContent=0;
+      deck=['🌻','🍎','🐶','☀️','🏡','❤️','🌻','🍎','🐶','☀️','🏡','❤️'].sort(()=>Math.random()-.5).map(e=>({e,ok:false}));
+      drawMem();
+    }
+    function drawMem(){
+      document.getElementById('m-board').innerHTML = deck.map((c,i)=>`<button class="mbtn ${openIdx.includes(i)||c.ok?'open':''}" onclick="pickMem(${i})">${openIdx.includes(i)||c.ok?c.e:'❓'}</button>`).join('');
+    }
+    function pickMem(i){
+      if(openIdx.length===2||openIdx.includes(i)||deck[i].ok) return;
+      openIdx.push(i); drawMem();
+      if(openIdx.length===2){ movs++; document.getElementById('m-mov').textContent=movs;
+        const [a,b]=openIdx;
+        if(deck[a].e===deck[b].e){ deck[a].ok=deck[b].ok=true; openIdx=[]; drawMem(); if(deck.every(x=>x.ok)) toast('🎉 Parabéns!'); }
+        else setTimeout(()=>{ openIdx=[]; drawMem(); },800);
+      }
+    }
+
+    const QUIZ=[{q:'Número do SAMU?',o:['190','192','193'],a:1},{q:'Fruta rica em vitamina C?',o:['Laranja','Arroz','Sal'],a:0},{q:'Capital do Brasil?',o:['Rio','Brasília','São Paulo'],a:1},{q:'Número da Polícia?',o:['190','192','193'],a:0}];
+    let qi=0, qpts=0;
+    function drawQ(){ const item=QUIZ[qi]; document.getElementById('q-num').textContent=`${qi+1}/${QUIZ.length}`; document.getElementById('q-pts').textContent=qpts; document.getElementById('q-ask').textContent=item.q; document.getElementById('q-fb').textContent=''; document.getElementById('q-next').style.display='none'; document.getElementById('q-opts').innerHTML=item.o.map((x,i)=>`<button class="btn bo" onclick="ansQ(${i})">${x}</button>`).join(''); }
+    function ansQ(i){ const item=QUIZ[qi]; document.getElementById('q-fb').textContent=i===item.a?(qpts+=10,'✅ Correto!'):`❌ Resposta: ${item.o[item.a]}`; document.getElementById('q-pts').textContent=qpts; document.getElementById('q-next').style.display='block'; }
+    function nextQ(){ qi=(qi+1)%QUIZ.length; drawQ(); }
+
+    function addNote(){ const txt=document.getElementById('n-txt').value.trim(); if(!txt) return toast('Digite algo'); db.notes.unshift({id:Date.now(),type:document.getElementById('n-type').value,txt,date:document.getElementById('n-date').value}); document.getElementById('n-txt').value=''; save(); renderNotes(); toast('Salvo!'); }
+    function renderNotes(){ document.getElementById('n-list').innerHTML = db.notes.map(n=>`<div class="item"><span class="tag">${esc(n.type)}</span> <b>${esc(n.txt)}</b><br><small>${dtBr(n.date)}</small></div>`).join(''); }
+
+    // VOZ
+    function toggleMic(){
+      const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+      if(!SR) return document.getElementById('mic-out').textContent='Reconhecimento de voz não suportado neste navegador.';
+      const r=new SR(); r.lang='pt-BR';
+      const btn=document.getElementById('mic-btn'); btn.classList.add('on'); document.getElementById('mic-out').textContent='🎙️ Ouvindo...';
+      r.onresult=e=>{
+        const c=e.results[0][0].transcript.toLowerCase();
+        document.getElementById('mic-out').textContent=`Você disse: "${c}"`;
+        if(c.includes('compra')) go('compras');
+        else if(c.includes('medicamento')||c.includes('remédio')) go('medicamentos');
+        else if(c.includes('família')||c.includes('familia')) go('familia');
+        else if(c.includes('compromisso')||c.includes('saúde')) go('saude');
+        else if(c.includes('segurança')||c.includes('seguranca')) go('seguranca');
+        else if(c.includes('início')||c.includes('inicio')||c.includes('voltar')) go('home');
+        else toast('Comando não reconhecido');
+      };
+      r.onend=()=>btn.classList.remove('on');
+      r.start();
+    }
+
+    // NOTIFICAÇÕES
+    function allNotifs(){
+      const out=[];
+      db.meds.filter(m=>!m.taken).forEach(m=>out.push({id:'m'+m.id,t:`💊 ${m.name} às ${m.time}`,d:m.freq}));
+      db.apps.forEach(a=>out.push({id:'a'+a.id,t:`🩺 ${a.title}`,d:dtBr(a.date)}));
+      db.fin.bills.filter(b=>!b.paid).forEach(b=>out.push({id:'b'+b.id,t:`💰 ${b.name} (${brl(b.val)})`,d:'Vence '+dtBr(b.due)}));
+      db.home.filter(h=>!h.done).forEach(h=>out.push({id:'h'+h.id,t:`🏡 ${h.title}`,d:h.cat}));
+      db.notes.forEach(n=>out.push({id:'n'+n.id,t:`🎂 ${n.txt}`,d:dtBr(n.date)}));
+      return out;
+    }
+    function badge(){ const c=allNotifs().filter(x=>!db.read.includes(x.id)).length; const b=document.getElementById('notif-badge'); b.style.display=c?'grid':'none'; b.textContent=c; }
+    function readAllNotif(){ db.read=allNotifs().map(x=>x.id); save(); renderNotifs(); }
+    function renderNotifs(){ document.getElementById('notif-list').innerHTML = allNotifs().map(n=>{ const r=db.read.includes(n.id); return `<div class="item ${r?'done':''}"><b>${esc(n.t)}</b><br><small>${esc(n.d)}</small></div>`; }).join('') || '<div class="card"><p>Sem lembretes.</p></div>'; }
+
+    // PERFIL & CONFIGURAÇÕES
+    function upPhoto(ev){ const f=ev.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=e=>{ db.prof.photo=e.target.result; save(); renderProf(); }; r.readAsDataURL(f); }
+    function saveProf(){ db.prof={...db.prof,name:document.getElementById('p-name').value.trim(),age:document.getElementById('p-age').value.trim(),tel:document.getElementById('p-tel').value.trim(),notes:document.getElementById('p-notes').value.trim()}; save(); greet(); renderProf(); toast('Perfil salvo!'); }
+    function renderProf(){ document.getElementById('p-name').value=db.prof.name; document.getElementById('p-age').value=db.prof.age; document.getElementById('p-tel').value=db.prof.tel; document.getElementById('p-notes').value=db.prof.notes; const img=document.getElementById('p-img'); if(db.prof.photo){ img.src=db.prof.photo; img.style.display='block'; } }
+
+    function setFont(d){ db.cfg.fs=Math.min(1.4,Math.max(.9,+(db.cfg.fs+d).toFixed(2))); save(); applyCfg(); }
+    function applyCfg(){
+      if(document.getElementById('cfg-theme')){
+        db.cfg.theme=document.getElementById('cfg-theme').value;
+        db.cfg.con=document.getElementById('cfg-con').checked;
+        db.cfg.bxl=document.getElementById('cfg-bxl').checked;
+        db.cfg.sim=document.getElementById('cfg-sim').checked;
+        db.cfg.snd=document.getElementById('cfg-snd').checked;
+        save();
+      }
+      document.documentElement.style.setProperty('--fs',db.cfg.fs);
+      document.body.className=[db.cfg.theme,db.cfg.con?'contraste':'',db.cfg.bxl?'bxl':'',db.cfg.sim?'simples':''].filter(Boolean).join(' ');
+      document.getElementById('cfg-theme').value=db.cfg.theme;
+      document.getElementById('cfg-con').checked=db.cfg.con;
+      document.getElementById('cfg-bxl').checked=db.cfg.bxl;
+      document.getElementById('cfg-sim').checked=db.cfg.sim;
+      document.getElementById('cfg-snd').checked=db.cfg.snd;
+    }
+
+    // DEMONSTRAÇÃO (DONA MARIA)
+    const DEMO=[
+      ['👵📱','1. Pegando o celular','Dona Maria pega seu celular Android.','Celular desbloqueado com o Vida Fácil 60+.'],
+      ['💙','2. Abrindo o aplicativo','Ela toca em COMEÇAR.','VIDA FÁCIL 60+ — A tecnologia ao alcance de todos!'],
+      ['🏠','3. Tela inicial','Vê cartões grandes e letras fáceis.','Compras • Medicamentos • Saúde • Família'],
+      ['🛒','4. Área de compras','Define orçamento de R$ 200,00.','Orçamento: R$ 200,00'],
+      ['🥛','5. Adicionando produtos','Informa preço e quantidade.','Arroz R$ 28,90 + Leite R$ 11,00'],
+      ['🧮','6. Conferindo o total','Vê quanto sobra na hora.','Total: R$ 39,90 • Restante: R$ 160,10'],
+      ['💊','7. Medicamentos','Marca o remédio das 08:00 como tomado.','✅ Losartana 50mg — Tomado'],
+      ['👨‍👩‍👧‍👦','8. Família','Liga ou manda WhatsApp para a filha.','Ana Paula — [Ligar] [WhatsApp]'],
+      ['🔔','9. Lembretes','Confere consultas, contas e aniversários.','Central de Notificações']
+    ];
+    let di=0;
+    function stepDemo(d){ di=Math.min(DEMO.length-1,Math.max(0,di+d)); renderDemo(); }
+    function renderDemo(){ const [ico,t,d,b]=DEMO[di]; document.getElementById('dm-n').textContent=di+1; document.getElementById('dm-ico').textContent=ico; document.getElementById('dm-t').textContent=t; document.getElementById('dm-d').textContent=d; document.getElementById('dm-box').textContent=b; }
+
+    function renderAll(){
+      greet();
+      document.getElementById('home-grid').innerHTML = gridHTML(MODS);
+      document.getElementById('fav-grid').innerHTML = gridHTML(MODS.filter(m=>db.favs.includes(m[0]))) || '<div class="card"><p>Sem favoritos.</p></div>';
+      renderShopping(); renderMeds(); renderHealth(); renderFam(); renderHome(); renderFin(); renderNotes(); renderNotifs(); renderProf(); renderDemo(); badge();
+    }
+
+    initMem(); drawQ(); applyCfg(); renderAll();
+  </script>
+</body>
+</html>
+
